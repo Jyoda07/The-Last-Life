@@ -16,6 +16,15 @@ public class Interactor : MonoBehaviour
             {
                 interactable.Interact();
             }
+
+            else
+            {
+                Pickable pickable = hit.collider.GetComponent<Pickable>();
+                if((pickable != null) && (Input.GetKeyDown(KeyCode.E)))
+                {
+                    pickable.Interact();
+                }
+            }
         }
     }
 }
