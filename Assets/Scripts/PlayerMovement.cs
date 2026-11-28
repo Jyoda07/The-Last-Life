@@ -1,0 +1,70 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody))]
+public class PlayerMovement : MonoBehaviour
+{
+    public float currentSpeed;
+    public Rigidbody rb;
+
+    [SerializeField] float walkSpeed = 5f;
+    [SerializeField] float sprintSpeed = 9f;
+    [SerializeField] float currentStamina;
+    [SerializeField] float maxStamina = 100f;
+    [SerializeField] float staminaDrainRate = 20f;
+    [SerializeField] float staminaRestoreRate = 15f;
+
+    private bool isSprinting;
+
+    private void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        rb.freezeRotation = true;
+        currentSpeed = walkSpeed;
+        currentStamina = maxStamina;
+    }
+
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.LeftShift) && currentStamina > 0)
+        {
+            isSprinting = true;
+            currentSpeed = sprintSpeed;
+            currentStamina -= staminaDrainRate * Time.deltaTime;
+        }
+        else
+        {
+            isSprinting = false;
+            currentSpeed = walkSpeed;
+        }
+
+        if (currentStamina <= 0)
+        {
+            currentStamina = 0;
+            isSprinting = false;
+        }
+
+        if (!isSprinting)
+        {
+            currentSpeed = walkSpeed;
+            currentStamina += staminaRestoreRate * Time.deltaTime;           
+        }
+
+        if(currentStamina>maxStamina)
+        {
+            currentStamina = maxStamina;
+        }
+
+        currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
+    }
+
+    private void FixedUpdate()
+    {
+        float moveX = Input.GetAxis("Horizontal");
+        float moveZ = Input.GetAxis("Vertical");
+
+        Vector3 moveDirection = (transform.right * moveX + transform.forward * moveZ).normalized;
+
+        Vector3 targetVelocity = moveDirection * currentSpeed;
+        rb.linearVelocity = new Vector3(targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
+    }
+}
