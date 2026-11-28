@@ -6,6 +6,8 @@ public class PlayerMovement : MonoBehaviour
     public float currentSpeed;
     public Rigidbody rb;
 
+    [Header("Sprinting")]
+
     [SerializeField] float walkSpeed = 5f;
     [SerializeField] float sprintSpeed = 9f;
     [SerializeField] float currentStamina;
@@ -14,6 +16,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float staminaRestoreRate = 15f;
 
     private bool isSprinting;
+
+    [Header("Jumping")]
+    [SerializeField] float jumpForce;
+    [SerializeField] float jumpTimer;
+    [SerializeField] float jumpCooldown;
+
 
     private void Start()
     {
@@ -55,6 +63,13 @@ public class PlayerMovement : MonoBehaviour
         }
 
         currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
+
+        jumpTimer-=Time.deltaTime;
+        
+        if(jumpTimer<=0f)
+        {
+            jumpTimer = 0f;
+        }
     }
 
     private void FixedUpdate()
@@ -66,5 +81,11 @@ public class PlayerMovement : MonoBehaviour
 
         Vector3 targetVelocity = moveDirection * currentSpeed;
         rb.linearVelocity = new Vector3(targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
+
+        if(Input.GetKey(KeyCode.Space) && jumpTimer<=0)
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            jumpTimer+= jumpCooldown;
+        }
     }
 }

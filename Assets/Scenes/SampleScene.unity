@@ -251,11 +251,14 @@ MonoBehaviour:
   currentSpeed: 5
   rb: {fileID: 0}
   walkSpeed: 6
-  sprintSpeed: 20
+  sprintSpeed: 12
   currentStamina: 0
-  maxStamina: 10
+  maxStamina: 100
   staminaDrainRate: 2
-  staminaRestoreRate: 0.5
+  staminaRestoreRate: 1
+  jumpForce: 7
+  jumpTimer: 0
+  jumpCooldown: 1.5
 --- !u!54 &323821232
 Rigidbody:
   m_ObjectHideFlags: 0
