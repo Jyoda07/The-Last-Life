@@ -21,7 +21,7 @@ public class PuzzleManager : MonoBehaviour
         {
             puzzleSolved = true;
 
-            SceneManager.LoadScene("Phase1");
+            
         }
     }
 }
