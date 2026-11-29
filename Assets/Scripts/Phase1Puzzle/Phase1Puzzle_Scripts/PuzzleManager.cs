@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PuzzleManager : MonoBehaviour
 {
     public ItemData[] correctOrder;
+    public static bool puzzleSolved = false;
 
     private int currentIndex = 0;
 
@@ -17,7 +19,9 @@ public class PuzzleManager : MonoBehaviour
 
         if (currentIndex >= correctOrder.Length)
         {
-            Debug.Log("Puzzle Solved!");
+            puzzleSolved = true;
+
+            SceneManager.LoadScene("Phase1");
         }
     }
 }

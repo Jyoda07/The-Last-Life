@@ -431,7 +431,7 @@ MonoBehaviour:
   maxStamina: 100
   staminaDrainRate: 2
   staminaRestoreRate: 1
-  jumpForce: 7
+  jumpForce: 5
   jumpTimer: 0
   jumpCooldown: 1.5
 --- !u!54 &323821232
@@ -442,7 +442,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 323821226}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 1.2
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
