@@ -6,4 +6,5 @@ public class ItemData : ScriptableObject
 {
     public string itemName;
     public GameObject handPrefab;
+    public GameObject worldPrefab;
 }

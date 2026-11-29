@@ -14,9 +14,35 @@ public class HandController : MonoBehaviour
                 transform
             );
             currentHandItem.transform.localPosition = Vector3.zero;
-            currentHandItem.transform.localRotation = Quaternion.identity;
-            currentHandItem.transform.localScale = Vector3.one;
+            currentHandItem.transform.localRotation = Quaternion.Euler(0,0,180f);
 
         }
+
+        if(inventory.currentItem==null && currentHandItem!=null)
+        {
+            Destroy(currentHandItem);
+            currentHandItem = null;
+        }
+
+        if(Input.GetKeyDown(KeyCode.G))
+        {
+            DropItem();
+        }
+    }
+
+    private void DropItem()
+    {
+        if(inventory.IsEmpty())
+        {
+            return;
+        }
+
+        ItemData item = inventory.currentItem;
+
+        Vector3 dropPosition=transform.position+transform.forward*0.8f;
+
+        Instantiate(item.worldPrefab, dropPosition, Quaternion.Euler(0,0,180));
+
+        inventory.RemoveItem();
     }
 }
