@@ -454,7 +454,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1603671276}
     m_Modifications:
     - target: {fileID: 394082235774100673, guid: 0e0880933a0c03a4ab093dc37653638c, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1067,6 +1067,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 739304616}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!224 &748898948 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8174278000008702407, guid: 0e0880933a0c03a4ab093dc37653638c, type: 3}
+  m_PrefabInstance: {fileID: 505514232}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &776368356
 GameObject:
   m_ObjectHideFlags: 0
@@ -1826,8 +1831,8 @@ MonoBehaviour:
   sprintSpeed: 12
   currentStamina: 0
   maxStamina: 100
-  staminaDrainRate: 2
-  staminaRestoreRate: 1
+  staminaDrainRate: 10
+  staminaRestoreRate: 5
   jumpForce: 5
   jumpTimer: 0
   jumpCooldown: 1.5
@@ -1953,6 +1958,7 @@ Transform:
   m_Children:
   - {fileID: 1197262470}
   - {fileID: 146183934}
+  - {fileID: 748898948}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!1 &1679411257
@@ -2169,5 +2175,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 2237550399689335723}
   - {fileID: 1603671276}
-  - {fileID: 505514232}
   - {fileID: 1744201733}
