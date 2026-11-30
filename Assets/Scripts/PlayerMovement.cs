@@ -17,6 +17,12 @@ public class PlayerMovement : MonoBehaviour
 
     private bool isSprinting;
 
+    public float CurrentStamina => currentStamina;
+    public float MaxStamina => maxStamina;
+
+    public float NormalizedStamina =>
+        maxStamina > 0 ? currentStamina / maxStamina : 0f;
+
     [Header("Jumping")]
     [SerializeField] float jumpForce;
     [SerializeField] float jumpTimer;
@@ -33,7 +39,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKey(KeyCode.LeftShift) && currentStamina > 0)
+        if (Input.GetKey(KeyCode.LeftShift) && currentStamina > 0 &&
+        (Mathf.Abs(Input.GetAxis("Horizontal")) > 0.01f ||
+     Mathf.Abs(Input.GetAxis("Vertical")) > 0.01f))
         {
             isSprinting = true;
             currentSpeed = sprintSpeed;
