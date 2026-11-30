@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     private bool isSprinting;
 
     [Header("Jumping")]
-    [SerializeField] float jumpForce;
+    public float jumpForce;
     [SerializeField] float jumpTimer;
     [SerializeField] float jumpCooldown;
 
