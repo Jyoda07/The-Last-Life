@@ -1,3 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
 Assets/3D[[:space:]]Models/Phase1puzzle.glb filter=lfs diff=lfs merge=lfs -text
+Assets/3D[[:space:]]Models/Phase1Puzzle/Phase1puzzle.glb filter=lfs diff=lfs merge=lfs -text
