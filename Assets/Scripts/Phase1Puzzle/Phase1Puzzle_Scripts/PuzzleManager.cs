@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 public class PuzzleManager : MonoBehaviour
 {
     public ItemData[] correctOrder;
-    public static bool puzzleSolved = false;
+    public bool puzzleSolved = false;
 
     private int currentIndex = 0;
 
@@ -21,7 +21,7 @@ public class PuzzleManager : MonoBehaviour
         {
             puzzleSolved = true;
 
-            SceneManager.LoadScene("Phase1");
+            
         }
     }
 }

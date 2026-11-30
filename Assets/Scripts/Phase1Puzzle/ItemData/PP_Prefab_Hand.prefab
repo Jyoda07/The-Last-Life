@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -6689036041284674117, guid: 2025dc7233164f24ca0353c25592bc12, type: 3}
       propertyPath: m_Name
-      value: PuzzlePiece (D) 1
+      value: PP_Prefab_Hand
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 2025dc7233164f24ca0353c25592bc12, type: 3}
       propertyPath: m_LocalScale.x
@@ -97,7 +97,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 327.45294, y: 49.47443, z: 303.25958}
   m_Center: {x: -2.6232896, y: -5.926974, z: -3.3801792}

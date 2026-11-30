@@ -12,8 +12,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float sprintSpeed = 9f;
     [SerializeField] float currentStamina;
     [SerializeField] float maxStamina = 100f;
-    [SerializeField] float staminaDrainRate = 20f;
-    [SerializeField] float staminaRestoreRate = 15f;
+    [SerializeField] float staminaDrainRate;
+    [SerializeField] float staminaRestoreRate;
 
     private bool isSprinting;
 
