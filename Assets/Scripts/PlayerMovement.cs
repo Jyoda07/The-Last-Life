@@ -24,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
         maxStamina > 0 ? currentStamina / maxStamina : 0f;
 
     [Header("Jumping")]
-    [SerializeField] float jumpForce;
+    public float jumpForce;
     [SerializeField] float jumpTimer;
     [SerializeField] float jumpCooldown;
 
