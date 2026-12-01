@@ -5,6 +5,9 @@ public class PlayerMovement : MonoBehaviour
 {
     public float currentSpeed;
     public Rigidbody rb;
+    public Animator animator;
+    private StateMachine stateMachine;
+    private IdleState idleState;
 
     [Header("Sprinting")]
 
@@ -41,6 +44,11 @@ public class PlayerMovement : MonoBehaviour
         rb.freezeRotation = true;
         currentSpeed = walkSpeed;
         currentStamina = maxStamina;
+
+        //Anim setup
+        //stateMachine = new StateMachine();
+        //idleState = new IdleState(this);
+        //stateMachine.ChangeState(idleState);
     }
 
     private void Update()
@@ -82,6 +90,9 @@ public class PlayerMovement : MonoBehaviour
         {
             jumpRequested = true;
         }
+
+        //Anim Update
+        //stateMachine.Update();
     }
 
     public void CheckGrounded()
