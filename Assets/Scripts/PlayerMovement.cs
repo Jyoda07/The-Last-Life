@@ -11,6 +11,8 @@ public class PlayerMovement : MonoBehaviour
     public IdleState IdleState { get; private set; }
     public WalkingState WalkingState { get; private set; }
     public SprintingState SprintingState { get; private set; }
+    public JumpingState JumpingState { get; private set; }
+    public LandingState LandingState { get; private set; }
 
     [Header("Sprinting")]
 
@@ -22,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float staminaRestoreRate;
 
     private bool isSprinting;
+
     public bool IsSprinting => isSprinting;
 
     public bool IsMoving =>
@@ -46,6 +49,7 @@ public class PlayerMovement : MonoBehaviour
     public bool IsGrounded { get; private set; }
 
     private bool jumpRequested;
+    public bool JumpRequested => jumpRequested;
 
 
     private void Start()
@@ -60,6 +64,8 @@ public class PlayerMovement : MonoBehaviour
         IdleState = new IdleState(this);
         WalkingState = new WalkingState(this);
         SprintingState = new SprintingState(this);
+        JumpingState = new JumpingState(this);
+        LandingState = new LandingState(this);
 
         stateMachine.ChangeState(IdleState);
     }

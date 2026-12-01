@@ -12,6 +12,10 @@ public class IdleState : PlayerState
 
     public override void Update()
     {
+        if (player.JumpRequested)
+        {
+            player.ChangeState(player.JumpingState);
+        }
         if (player.IsMoving)
         {
             player.ChangeState(player.WalkingState);

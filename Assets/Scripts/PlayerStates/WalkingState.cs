@@ -13,7 +13,11 @@ public class WalkingState : PlayerState
 
     public override void Update()
     {
-        if (player.IsSprinting)
+        if (player.JumpRequested)
+        {
+            player.ChangeState(player.JumpingState);
+        }
+        else if (player.IsSprinting)
         {
             player.ChangeState(player.SprintingState);
         }
