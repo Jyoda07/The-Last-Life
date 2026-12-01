@@ -454,7 +454,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1197262470}
     m_Modifications:
     - target: {fileID: 394082235774100673, guid: 0e0880933a0c03a4ab093dc37653638c, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1293,6 +1293,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 791925477}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!224 &1187925272 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 8174278000008702407, guid: 0e0880933a0c03a4ab093dc37653638c, type: 3}
+  m_PrefabInstance: {fileID: 505514232}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1197262469
 GameObject:
   m_ObjectHideFlags: 0
@@ -1327,6 +1332,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1187925272}
   - {fileID: 671270486}
   m_Father: {fileID: 1603671276}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2169,5 +2175,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 2237550399689335723}
   - {fileID: 1603671276}
-  - {fileID: 505514232}
   - {fileID: 1744201733}
