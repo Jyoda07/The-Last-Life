@@ -12,6 +12,10 @@ public class IdleState : PlayerState
 
     public override void Update()
     {
+        if (player.IsMoving)
+        {
+            player.ChangeState(player.WalkingState);
+        }
     }
 
     public override void Exit()

@@ -3713,7 +3713,7 @@ Transform:
   m_GameObject: {fileID: 1197262469}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.6, z: 0.754}
+  m_LocalPosition: {x: -0.00040000683, y: 0.60000026, z: 0.6526}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5588,8 +5588,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1197262470}
   - {fileID: 146183934}
+  - {fileID: 1197262470}
   - {fileID: 748898948}
   - {fileID: 444507970}
   - {fileID: 1627880313}
@@ -5609,7 +5609,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   currentSpeed: 0
   rb: {fileID: 0}
-  animator: {fileID: 0}
+  animator: {fileID: 1627880312}
   walkSpeed: 6
   sprintSpeed: 12
   currentStamina: 0
@@ -5622,11 +5622,36 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
+--- !u!1 &1627880311 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f2824c3485ca72e4a8d29c3236d34872, type: 3}
+  m_PrefabInstance: {fileID: 1631714975}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1627880312 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: f2824c3485ca72e4a8d29c3236d34872, type: 3}
+  m_PrefabInstance: {fileID: 1631714975}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1627880313 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f2824c3485ca72e4a8d29c3236d34872, type: 3}
   m_PrefabInstance: {fileID: 1631714975}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1627880314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627880311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f664ea13a8e0a74790048eebaa3cd7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LockLocalTransform
+  startLocation: {x: 0, y: 0, z: 0}
+  startRotation: {x: 0, y: 0, z: 0, w: 0}
+  startScale: {x: 0, y: 0, z: 0}
 --- !u!1001 &1631714975
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5689,7 +5714,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f2824c3485ca72e4a8d29c3236d34872, type: 3}
       propertyPath: m_Name
-      value: The Last Life Main Character
+      value: Robot
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: f2824c3485ca72e4a8d29c3236d34872, type: 3}
       propertyPath: m_Controller
@@ -5701,12 +5726,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: f2824c3485ca72e4a8d29c3236d34872, type: 3}
       propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are already bound by a Humanoid avatar. These transforms can only be changed by Humanoid clips.\n\tTransform 'mixamorig:Hips'\n\tTransform 'mixamorig:LeftFoot'\n\tTransform 'mixamorig:LeftHandThumb2'\n\tTransform 'mixamorig:LeftHandIndex1'\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:LeftToeBase'\n\tTransform 'mixamorig:RightArm'\n\tTransform 'mixamorig:LeftLeg'\n\tTransform 'mixamorig:LeftShoulder'\n\tTransform 'mixamorig:RightFoot'\n\tand more ...\n\tFrom animation clip 'mixamo.com'\n\tFrom animation clip 'mixamo.com'\n\tFrom animation clip 'mixamo.com'"
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f2824c3485ca72e4a8d29c3236d34872, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1627880314}
   m_SourcePrefab: {fileID: 100100000, guid: f2824c3485ca72e4a8d29c3236d34872, type: 3}
 --- !u!1 &1679411257
 GameObject:

@@ -5,9 +5,12 @@ public class PlayerMovement : MonoBehaviour
 {
     public float currentSpeed;
     public Rigidbody rb;
+
     public Animator animator;
     private StateMachine stateMachine;
-    private IdleState idleState;
+    public IdleState IdleState { get; private set; }
+    public WalkingState WalkingState { get; private set; }
+    public SprintingState SprintingState { get; private set; }
 
     [Header("Sprinting")]
 
@@ -19,6 +22,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float staminaRestoreRate;
 
     private bool isSprinting;
+    public bool IsSprinting => isSprinting;
+
+    public bool IsMoving =>
+        Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.01f ||
+        Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.01f;
+
+
 
     public float CurrentStamina => currentStamina;
     public float MaxStamina => maxStamina;
@@ -46,9 +56,12 @@ public class PlayerMovement : MonoBehaviour
         currentStamina = maxStamina;
 
         //Anim setup
-        //stateMachine = new StateMachine();
-        //idleState = new IdleState(this);
-        //stateMachine.ChangeState(idleState);
+        stateMachine = new StateMachine();
+        IdleState = new IdleState(this);
+        WalkingState = new WalkingState(this);
+        SprintingState = new SprintingState(this);
+
+        stateMachine.ChangeState(IdleState);
     }
 
     private void Update()
@@ -92,12 +105,17 @@ public class PlayerMovement : MonoBehaviour
         }
 
         //Anim Update
-        //stateMachine.Update();
+        stateMachine.Update();
     }
 
     public void CheckGrounded()
     {
         IsGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, groundLayer);
+    }
+
+    public void ChangeState(IState newState)
+    {
+        stateMachine.ChangeState(newState);
     }
 
     private void FixedUpdate()
