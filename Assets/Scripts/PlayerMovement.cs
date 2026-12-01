@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
     public float currentSpeed;
     public Rigidbody rb;
 
+    [Header("Animation")]
     public Animator animator;
     private StateMachine stateMachine;
     public IdleState IdleState { get; private set; }
@@ -50,6 +51,10 @@ public class PlayerMovement : MonoBehaviour
 
     private bool jumpRequested;
     public bool JumpRequested => jumpRequested;
+
+    [Header("Respawn")]
+    public Vector3 respawnPosition;
+    public Quaternion respawnRotation;
 
 
     private void Start()
@@ -122,6 +127,15 @@ public class PlayerMovement : MonoBehaviour
     public void ChangeState(IState newState)
     {
         stateMachine.ChangeState(newState);
+    }
+
+    public void Respawn()
+    {
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        rb.position = respawnPosition;
+        rb.rotation = respawnRotation;  
     }
 
     private void FixedUpdate()
