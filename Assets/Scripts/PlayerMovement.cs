@@ -25,8 +25,14 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Jumping")]
     public float jumpForce;
-    [SerializeField] float jumpTimer;
-    [SerializeField] float jumpCooldown;
+
+    [SerializeField] Transform groundCheck;
+    [SerializeField] float groundCheckRadius;
+    [SerializeField] LayerMask groundLayer;
+
+    public bool IsGrounded { get; private set; }
+
+    private bool jumpRequested;
 
 
     private void Start()
@@ -71,17 +77,22 @@ public class PlayerMovement : MonoBehaviour
         }
 
         currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
-
-        jumpTimer-=Time.deltaTime;
         
-        if(jumpTimer<=0f)
+        if(Input.GetKeyDown(KeyCode.Space))
         {
-            jumpTimer = 0f;
+            jumpRequested = true;
         }
+    }
+
+    public void CheckGrounded()
+    {
+        IsGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, groundLayer);
     }
 
     private void FixedUpdate()
     {
+        CheckGrounded();
+
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
 
@@ -90,10 +101,14 @@ public class PlayerMovement : MonoBehaviour
         Vector3 targetVelocity = moveDirection * currentSpeed;
         rb.linearVelocity = new Vector3(targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
 
-        if(Input.GetKey(KeyCode.Space) && jumpTimer<=0)
+        if (jumpRequested)
         {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            jumpTimer+= jumpCooldown;
+            if (IsGrounded)
+            {
+                rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            }
+
+            jumpRequested = false;
         }
     }
 }
