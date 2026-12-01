@@ -382,7 +382,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7691671980116133255, guid: 793e13622a67e65469bddd844c7c9970, type: 3}
       propertyPath: m_Name
-      value: Phase1puzzle
+      value: Phase1puzzle(mainFloor)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7691671980116133255, guid: 793e13622a67e65469bddd844c7c9970, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8398584244242197582, guid: 793e13622a67e65469bddd844c7c9970, type: 3}
       propertyPath: m_Size.y
