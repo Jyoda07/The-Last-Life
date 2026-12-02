@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1420744766773825083
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6689036041284674117, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_Name
+      value: LaserGun_World
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.097
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.64
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -9.711
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4712255537505290342}
+    - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 648687427681677841}
+  m_SourcePrefab: {fileID: -5645937942226959685, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+--- !u!1 &3502880217007756160 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+  m_PrefabInstance: {fileID: 1420744766773825083}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &4712255537505290342
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3502880217007756160}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.20261574, y: 2.001896, z: 0.7634336}
+  m_Center: {x: 0.005162239, y: 0.005830288, z: 0.011771023}
+--- !u!114 &648687427681677841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3502880217007756160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9131a0f87f811a4dbe1090b53a06a3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaserGunPick
+  itemData: {fileID: 11400000, guid: 1fbfe24ce8b69814da9e791ccbec6d03, type: 2}
+  inventory: {fileID: 0}

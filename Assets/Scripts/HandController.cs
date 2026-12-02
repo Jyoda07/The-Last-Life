@@ -14,7 +14,7 @@ public class HandController : MonoBehaviour
                 transform
             );
             currentHandItem.transform.localPosition = Vector3.zero;
-            currentHandItem.transform.localRotation = Quaternion.Euler(0,0,180f);
+            currentHandItem.transform.localRotation =inventory.currentItem.handPrefab.transform.rotation;
 
         }
 
