@@ -56,10 +56,6 @@ public class PlayerMovement : MonoBehaviour
     public Vector3 respawnPosition;
     public Quaternion respawnRotation;
 
-    private Vector3 recoilVelocity;
-    [SerializeField] private float recoilRecovery = 8f;
-
-
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -141,12 +137,6 @@ public class PlayerMovement : MonoBehaviour
         rb.rotation = respawnRotation;  
     }
 
-    public void ApplyRecoil(Vector3 direction, float force)
-    {
-        direction.y = 0f;
-        recoilVelocity += direction.normalized * force;
-    }
-
     private void FixedUpdate()
     {
         CheckGrounded();
@@ -155,15 +145,7 @@ public class PlayerMovement : MonoBehaviour
         float moveZ = Input.GetAxis("Vertical");
 
         Vector3 moveDirection = (transform.right * moveX + transform.forward * moveZ).normalized;
-
-        Vector3 targetVelocity = moveDirection * currentSpeed + recoilVelocity;
-
-        recoilVelocity = Vector3.MoveTowards(
-            recoilVelocity,
-            Vector3.zero,
-            recoilRecovery * Time.fixedDeltaTime
-        );
-
+        Vector3 targetVelocity = moveDirection * currentSpeed;
         rb.linearVelocity = new Vector3(targetVelocity.x,rb.linearVelocity.y,targetVelocity.z);
 
         if (jumpRequested)

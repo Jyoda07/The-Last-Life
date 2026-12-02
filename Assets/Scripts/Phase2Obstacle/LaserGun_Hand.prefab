@@ -472,7 +472,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 3
         minMaxState: 0
-        scalar: 1000
+        scalar: 100
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -2378,27 +2378,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.012501224
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.012178153
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: 0.7161929
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.7071068
+      value: 0.6976842
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
+      value: -88.5
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 178
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -2424,6 +2424,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1781592824508879871}
+    - targetCorrespondingSourceObject: {fileID: -6689036041284674117, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2011759610187917036}
   m_SourcePrefab: {fileID: -5645937942226959685, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}
 --- !u!1 &3502880217007756160 stripped
 GameObject:
@@ -2469,8 +2472,8 @@ MonoBehaviour:
   laserPrefab: {fileID: 798367402812304054, guid: 39be5fb4d16cf144a97a7122ee307af1, type: 3}
   fireRate: 5
   range: 3
-  recoilForce: 2
   muzzleFlash: {fileID: 5933555835026175396}
+  laserSound: {fileID: 2011759610187917036}
 --- !u!120 &1781592824508879871
 LineRenderer:
   serializedVersion: 3
@@ -2590,6 +2593,103 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!82 &2011759610187917036
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3502880217007756160}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: ed6174cabe4cdaa469a5997af777afd0, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!4 &4511305631197233580 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3255011021839372183, guid: cfa49cfc8b2f7084396e4876fe885c1a, type: 3}

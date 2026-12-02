@@ -5,20 +5,13 @@ public class LaserGun : Usable
 {
     [SerializeField] Transform firePoint;
     [SerializeField] GameObject laserPrefab;
-    [SerializeField] float fireRate = 5f;
+    [SerializeField] float fireRate = 1f;
     [SerializeField] float range = 100f;
 
-    private PlayerMovement player;
-    [SerializeField] private float recoilForce = 3f;
-
     [SerializeField] private ParticleSystem muzzleFlash;
+    [SerializeField] private AudioSource laserSound;
 
     private float nextFireTime;
-
-    private void Awake()
-    {
-        player = GetComponentInParent<PlayerMovement>();
-    }
 
     public override void Use()
     {
@@ -40,10 +33,8 @@ public class LaserGun : Usable
             return;
 
         nextFireTime = Time.time + 1f / fireRate;
-
-        player.ApplyRecoil(-firePoint.forward, recoilForce);
-        muzzleFlash.Stop();
         muzzleFlash.Play();
+        laserSound.PlayOneShot(laserSound.clip);
 
         Instantiate(laserPrefab, firePoint.position, firePoint.rotation);
 

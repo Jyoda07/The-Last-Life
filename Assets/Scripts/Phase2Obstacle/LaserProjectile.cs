@@ -1,4 +1,3 @@
-using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class LaserProjectile : MonoBehaviour
@@ -18,6 +17,18 @@ public class LaserProjectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Destroy(gameObject);  
+        if (other.GetComponentInParent<PlayerMovement>() != null)
+            return;
+
+        EnemyTarget target=other.GetComponentInParent<EnemyTarget>();
+
+        if(target!=null)
+        {
+            target.TakeDamage(10f);
+            Destroy(gameObject);
+            return;
+        }
+
+        Destroy(gameObject);
     }
 }
