@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Interactor : MonoBehaviour
 {
-    [SerializeField] float interactDistance = 3.0f;
+    [SerializeField] float interactDistance = 4.0f;
 
     private void Update()
     {
