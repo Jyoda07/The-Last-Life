@@ -382,7 +382,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7691671980116133255, guid: 793e13622a67e65469bddd844c7c9970, type: 3}
       propertyPath: m_Name
-      value: Phase1puzzle
+      value: Phase1puzzle(mainFloor)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7691671980116133255, guid: 793e13622a67e65469bddd844c7c9970, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8398584244242197582, guid: 793e13622a67e65469bddd844c7c9970, type: 3}
       propertyPath: m_Size.y
@@ -1873,10 +1877,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1982283978}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fffb337267eb3e4e8e50d65bc0d52fc, type: 3}
+  m_Script: {fileID: 11500000, guid: 203df444d9d56d74d8a6a8dac4eefd9b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpawnPlayer
-  spawnPositon: {fileID: 1982283979}
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawn
 --- !u!1 &2046189135
 GameObject:
   m_ObjectHideFlags: 0

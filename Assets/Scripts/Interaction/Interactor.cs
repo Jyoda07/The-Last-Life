@@ -3,11 +3,15 @@ using TMPro;
 
 public class Interactor : MonoBehaviour
 {
+<<<<<<< HEAD
     [SerializeField] private float interactDistance = 3f;
     [SerializeField] private Inventory inventory;
 
     [SerializeField] private GameObject interactionPrompt;
     [SerializeField] private TextMeshProUGUI actionText;
+=======
+    [SerializeField] float interactDistance = 4.0f;
+>>>>>>> 0b3ae2d937be5043810041158c7de8ec57d8c0af
 
     private void Update()
     {
@@ -15,9 +19,13 @@ public class Interactor : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.E))
         {
+<<<<<<< HEAD
             PerformInteraction();
         }
     }
+=======
+            Interactable interactable=hit.collider.GetComponentInParent<Interactable>();
+>>>>>>> 0b3ae2d937be5043810041158c7de8ec57d8c0af
 
     private void DetectInteraction()
     {
