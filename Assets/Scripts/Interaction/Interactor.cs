@@ -10,7 +10,7 @@ public class Interactor : MonoBehaviour
 
         if(Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
-            Interactable interactable=hit.collider.GetComponent<Interactable>();
+            Interactable interactable=hit.collider.GetComponentInParent<Interactable>();
 
             if ((interactable != null) && (Input.GetKeyDown(KeyCode.E)))
             {
