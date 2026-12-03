@@ -1,29 +1,85 @@
 using UnityEngine;
+using TMPro;
 
 public class Interactor : MonoBehaviour
 {
-    [SerializeField] float interactDistance = 3.0f;
+    [SerializeField] private float interactDistance = 3f;
+    [SerializeField] private Inventory inventory;
+
+    [SerializeField] private GameObject interactionPrompt;
+    [SerializeField] private TextMeshProUGUI actionText;
 
     private void Update()
     {
-        Ray ray= new Ray(transform.position, transform.forward);
+        DetectInteraction();
 
-        if(Physics.Raycast(ray, out RaycastHit hit, interactDistance))
+        if (Input.GetKeyDown(KeyCode.E))
         {
-            Interactable interactable=hit.collider.GetComponent<Interactable>();
+            PerformInteraction();
+        }
+    }
 
-            if ((interactable != null) && (Input.GetKeyDown(KeyCode.E)))
+    private void DetectInteraction()
+    {
+        interactionPrompt.SetActive(false);
+
+        Ray ray = new Ray(transform.position, transform.forward);
+
+        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
+        {
+            Pickable pickable = hit.collider.GetComponentInParent<Pickable>();
+
+            PuzzlePlaceholder placeholder =
+                hit.collider.GetComponentInParent<PuzzlePlaceholder>();
+
+            if (pickable != null && inventory.IsEmpty())
             {
-                interactable.Interact();
+                ShowPrompt("PICK UP " + pickable.itemData.itemName);
+                return;
+            }
+            Phase1PuzzleBtn puzzleButton =
+                hit.collider.GetComponentInParent<Phase1PuzzleBtn>();
+
+            if (puzzleButton != null)
+            {
+                ShowPrompt("TO PRESS BUTTON");
+                return;
             }
 
-            else
+            if (placeholder != null && !inventory.IsEmpty())
             {
-                Pickable pickable = hit.collider.GetComponent<Pickable>();
-                if((pickable != null) && (Input.GetKeyDown(KeyCode.E)))
+                bool validPlacement =
+                    !placeholder.puzzleManager.puzzleSolved &&
+                    inventory.currentItem == placeholder.requiredItem &&
+                    placeholder.puzzleManager.IsCorrect(inventory.currentItem);
+
+                if (validPlacement)
                 {
-                    pickable.Interact();
+                    ShowPrompt("PLACE " + inventory.currentItem.itemName);
+                    return;
                 }
+            }
+        }
+    }
+
+    private void ShowPrompt(string message)
+    {
+        actionText.text = message.ToUpper();
+        interactionPrompt.SetActive(true);
+    }
+
+    private void PerformInteraction()
+    {
+        Ray ray = new Ray(transform.position, transform.forward);
+
+        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
+        {
+            Interactable interactable =
+                hit.collider.GetComponentInParent<Interactable>();
+
+            if (interactable != null)
+            {
+                interactable.Interact();
             }
         }
     }
