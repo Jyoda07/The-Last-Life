@@ -21,7 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Phase2Obstacle.unity
     guid: 8679478ca8966b841a4f8f06e598fa1a
   - enabled: 1
-    path: Assets/Scenes/Phase3Puzzle.unity
+    path: Assets/Scenes/phase3puzzle.unity
     guid: 0fc94b47469b3ea4e91baf99f03449d9
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
